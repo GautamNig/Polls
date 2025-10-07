@@ -1,4 +1,4 @@
-import { View, Text, Button } from 'react-native';
+import { Button, Text, View } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../providers/AuthProvider';
 

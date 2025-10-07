@@ -1,9 +1,9 @@
+import { Feather } from '@expo/vector-icons';
 import { Redirect, Stack, router } from 'expo-router';
 import { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, Button, Alert } from 'react-native';
-import { Feather } from '@expo/vector-icons';
-import { useAuth } from '../../providers/AuthProvider';
+import { Alert, Button, StyleSheet, Text, TextInput, View } from 'react-native';
 import { supabase } from '../../lib/supabase';
+import { useAuth } from '../../providers/AuthProvider';
 
 export default function CreatePoll() {
   const [question, setQuestion] = useState('');
@@ -25,7 +25,7 @@ export default function CreatePoll() {
     }
 
     const { data, error } = await supabase
-      .from('polls')
+      .from('Polls')
       .insert([{ question, options: validOptions }])
       .select();
     if (error) {

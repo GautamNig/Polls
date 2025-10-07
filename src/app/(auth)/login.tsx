@@ -1,15 +1,15 @@
+import { Stack } from 'expo-router';
 import React, { useState } from 'react';
 import {
   Alert,
-  StyleSheet,
-  View,
   AppState,
   Button,
-  TextInput,
+  StyleSheet,
   Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { supabase } from '../../lib/supabase';
-import { Stack } from 'expo-router';
 
 // Tells Supabase Auth to continuously refresh the session automatically if
 // the app is in the foreground. When this is added, you will continue to receive
@@ -30,10 +30,10 @@ export default function Auth() {
 
   async function signInWithEmail() {
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: 'ei@f.com',
+      password: '123456'
+    })
 
     if (error) Alert.alert(error.message);
     setLoading(false);
@@ -44,7 +44,8 @@ export default function Auth() {
     const {
       data: { session },
       error,
-    } = await supabase.auth.signUp({ email, password });
+    } = await supabase.auth.signUp({       email: 'ei@f.com',
+      password: '123456' });
 
     if (error) Alert.alert(error.message);
     else if (!session)

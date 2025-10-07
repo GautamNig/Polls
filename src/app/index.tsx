@@ -12,10 +12,11 @@ export default function HomeScreen() {
     const fetchPolls = async () => {
       console.log('Fetching...');
 
-      let { data, error } = await supabase.from('polls').select('*');
+      let { data, error } = await supabase.from('Polls').select('*');
       if (error) {
         Alert.alert('Error fetching data');
       }
+      console.log(data);
       setPolls(data);
     };
     fetchPolls();
@@ -39,13 +40,20 @@ export default function HomeScreen() {
         }}
       />
       <FlatList
-        data={polls}
+        data={polls || []}
+        keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.container}
-        renderItem={({ item }) => (
-          <Link href={`/polls/${item.id}`} style={styles.pollContainer}>
-            <Text style={styles.pollTitle}>{item.question}</Text>
-          </Link>
-        )}
+        renderItem={({ item }) => {
+          if (!item) return null; // Safety check
+
+          console.log('Rendering item:', item.id);
+
+          return (
+            <Link href={`/polls/${item.id}`} style={styles.pollContainer}>
+              <Text style={styles.pollTitle}>{item.question}</Text>
+            </Link>
+          );
+        }}
       />
     </>
   );

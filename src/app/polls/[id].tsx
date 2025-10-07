@@ -1,18 +1,18 @@
+import { Feather } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  Pressable,
-  Button,
   ActivityIndicator,
   Alert,
+  Button,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import { Poll, Vote } from '../../types/db';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../providers/AuthProvider';
+import { Poll, Vote } from '../../types/db';
 
 export default function PollDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -26,7 +26,7 @@ export default function PollDetails() {
   useEffect(() => {
     const fetchPolls = async () => {
       let { data, error } = await supabase
-        .from('polls')
+        .from('Polls')
         .select('*')
         .eq('id', Number.parseInt(id))
         .single();
@@ -59,6 +59,14 @@ export default function PollDetails() {
   }, []);
 
   const vote = async () => {
+    if (!poll) {
+      Alert.alert('Poll not loaded yet');
+      return;
+    }
+    if (!selected) {
+      Alert.alert('Please select an option first');
+      return;
+    }
     const newVote = {
       option: selected,
       poll_id: poll.id,

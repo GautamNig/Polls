@@ -1,3 +1,4 @@
+import { Session, User } from '@supabase/supabase-js';
 import {
   PropsWithChildren,
   createContext,
@@ -6,7 +7,6 @@ import {
   useState,
 } from 'react';
 import { supabase } from '../lib/supabase';
-import { Session, User } from '@supabase/supabase-js';
 
 type AuthContext = {
   session: Session | null;
@@ -14,7 +14,7 @@ type AuthContext = {
   isAuthenticated: boolean;
 };
 
-const AuthContext = createContext<AuthContext>({
+const AuthCtx = createContext<AuthContext>({
   session: null,
   user: null,
   isAuthenticated: false,
@@ -27,17 +27,24 @@ export default function AuthProvider({ children }: PropsWithChildren) {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session);
       if (!session) {
+        console.log('Signing in anonymously');
         supabase.auth.signInAnonymously();
+        console.log(session);
       }
     });
 
     supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
+      console.log('Auth state changed', { event: _event, session });
+      if (!session) {
+        console.log('Signing in anonymously');
+        supabase.auth.signInAnonymously();
+      }
     });
   }, []);
 
   return (
-    <AuthContext.Provider
+    <AuthCtx.Provider
       value={{
         session,
         user: session?.user,
@@ -45,8 +52,8 @@ export default function AuthProvider({ children }: PropsWithChildren) {
       }}
     >
       {children}
-    </AuthContext.Provider>
+    </AuthCtx.Provider>
   );
 }
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthCtx);
